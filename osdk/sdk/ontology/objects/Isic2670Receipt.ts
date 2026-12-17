@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OpticalStandardEvidence } from './OpticalStandardEvidence.js';
-import type { EndOfLineScreening } from './EndOfLineScreening.js';
-import type { LensSeatingVerification } from './LensSeatingVerification.js';
-import type { OpticalModuleCertificate } from './OpticalModuleCertificate.js';
-import type { ProductionPhase } from './ProductionPhase.js';
+import type { Isic2670SchemeEntry } from './Isic2670SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,37 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OpticalModuleBatch {
+export namespace Isic2670Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'phase3AutoEligible'
-    | 'phaseId'
-    | 'plantFacilityCode'
-    | 'productSpecCode'
-    | 'unitCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly certificate: OpticalModuleCertificate.ObjectSet;
-    readonly evidenceRecords: OpticalStandardEvidence.ObjectSet;
-    readonly governingPhase: $SingleLinkAccessor<ProductionPhase>;
-    readonly screeningRecords: EndOfLineScreening.ObjectSet;
-    readonly seatingVerifications: LensSeatingVerification.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2670SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,39 +70,39 @@ export namespace OpticalModuleBatch {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Phase3AutoEligible'
+     *   display name: 'ReceiptId'
      */
-    readonly phase3AutoEligible: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlantFacilityCode'
+     *   display name: 'RootCid'
      */
-    readonly plantFacilityCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductSpecCode'
+     *   display name: 'SchemeEntryId'
      */
-    readonly productSpecCode: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitCount'
+     *   display name: 'StorageBackend'
      */
-    readonly unitCount: $PropType['integer'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -122,38 +115,44 @@ export namespace OpticalModuleBatch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OpticalModuleBatch, OpticalModuleBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2670Receipt, Isic2670Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OpticalModuleBatch.Props = keyof OpticalModuleBatch.Props,
-  > = $Osdk.Instance<OpticalModuleBatch, OPTIONS, K>;
+    K extends keyof Isic2670Receipt.Props = keyof Isic2670Receipt.Props,
+  > = $Osdk.Instance<Isic2670Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OpticalModuleBatch.Props = keyof OpticalModuleBatch.Props,
+    K extends keyof Isic2670Receipt.Props = keyof Isic2670Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OpticalModuleBatch extends $ObjectTypeDefinition {
+export interface Isic2670Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OpticalModuleBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isic2670Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OpticalModuleBatch.ObjectSet;
-    props: OpticalModuleBatch.Props;
-    linksType: OpticalModuleBatch.Links;
-    strictProps: OpticalModuleBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'OpticalModuleBatch';
-    description: 'A manufactured lot of camera or optical modules of one specification, either a smartphone camera-module batch or an automotive ADAS optical/sensor-module batch.';
-    displayName: 'Optical Module Batch';
+    objectSet: Isic2670Receipt.ObjectSet;
+    props: Isic2670Receipt.Props;
+    linksType: Isic2670Receipt.Links;
+    strictProps: Isic2670Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2670Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2670.';
+    displayName: 'ISIC-2670 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,28 +160,24 @@ export interface OpticalModuleBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certificate: $ObjectMetadata.Link<OpticalModuleCertificate, true>;
-      evidenceRecords: $ObjectMetadata.Link<OpticalStandardEvidence, true>;
-      governingPhase: $ObjectMetadata.Link<ProductionPhase, false>;
-      screeningRecords: $ObjectMetadata.Link<EndOfLineScreening, true>;
-      seatingVerifications: $ObjectMetadata.Link<LensSeatingVerification, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2670SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,39 +205,39 @@ export interface OpticalModuleBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Phase3AutoEligible'
+       *   display name: 'ReceiptId'
        */
-      phase3AutoEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlantFacilityCode'
+       *   display name: 'RootCid'
        */
-      plantFacilityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductSpecCode'
+       *   display name: 'SchemeEntryId'
        */
-      productSpecCode: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitCount'
+       *   display name: 'StorageBackend'
        */
-      unitCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -255,22 +250,28 @@ export interface OpticalModuleBatch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OpticalModuleBatch';
+    rid: 'ri.Isic2670Receipt';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OpticalModuleBatch = {
+export const Isic2670Receipt = {
   type: 'object',
-  apiName: 'OpticalModuleBatch',
+  apiName: 'Isic2670Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OpticalModuleBatch',
+    rid: 'ri.Isic2670Receipt',
   },
-} satisfies OpticalModuleBatch & { internalDoNotUseMetadata: { rid: string } } as OpticalModuleBatch;
+} satisfies Isic2670Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2670Receipt;

@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OpticalModuleBatch } from './OpticalModuleBatch.js';
+import type { Isic2670SchemeEntry } from './Isic2670SchemeEntry.js';
+import type { Isic2670CrosswalkEdge } from './Isic2670CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,51 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OpticalModuleCertificate {
+export namespace Isic2670ConceptNode {
   export type PropertyKeys =
-    | 'allChecksPassed'
-    | 'batchId'
-    | 'certificateGrade'
-    | 'certificateId'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedTimestamp'
-    | 'issuingAuthority'
-    | 'retentionExpiry'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly certifiedBatch: $SingleLinkAccessor<OpticalModuleBatch>;
+    readonly crosswalkEdges: Isic2670CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2670SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllChecksPassed'
+     *   display name: 'CanonicalLabel'
      */
-    readonly allChecksPassed: $PropType['boolean'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificateGrade'
+     *   display name: 'ClassificationCode'
      */
-    readonly certificateGrade: $PropType['string'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificateId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly certificateId: $PropType['string'];
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +91,33 @@ export namespace OpticalModuleCertificate {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedTimestamp'
+     *   display name: 'HierarchyDepth'
      */
-    readonly issuedTimestamp: $PropType['timestamp'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetentionExpiry'
+     *   display name: 'ParentConceptCode'
      */
-    readonly retentionExpiry: $PropType['timestamp'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace OpticalModuleCertificate {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OpticalModuleCertificate, OpticalModuleCertificate.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2670ConceptNode, Isic2670ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OpticalModuleCertificate.Props = keyof OpticalModuleCertificate.Props,
-  > = $Osdk.Instance<OpticalModuleCertificate, OPTIONS, K>;
+    K extends keyof Isic2670ConceptNode.Props = keyof Isic2670ConceptNode.Props,
+  > = $Osdk.Instance<Isic2670ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OpticalModuleCertificate.Props = keyof OpticalModuleCertificate.Props,
+    K extends keyof Isic2670ConceptNode.Props = keyof Isic2670ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OpticalModuleCertificate extends $ObjectTypeDefinition {
+export interface Isic2670ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OpticalModuleCertificate';
-  primaryKeyApiName: 'certificateId';
+  apiName: 'Isic2670ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OpticalModuleCertificate.ObjectSet;
-    props: OpticalModuleCertificate.Props;
-    linksType: OpticalModuleCertificate.Links;
-    strictProps: OpticalModuleCertificate.StrictProps;
-    requiredProps: 'certificateId';
-    apiName: 'OpticalModuleCertificate';
-    description: 'Finalized Optical Module Test Certificate issued after all verification and screening steps are complete for a batch.';
-    displayName: 'Optical Module Test Certificate';
+    objectSet: Isic2670ConceptNode.ObjectSet;
+    props: Isic2670ConceptNode.Props;
+    linksType: Isic2670ConceptNode.Links;
+    strictProps: Isic2670ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic2670ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-2670 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,42 +169,43 @@ export interface OpticalModuleCertificate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certifiedBatch: $ObjectMetadata.Link<OpticalModuleBatch, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic2670CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2670SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'certificateId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllChecksPassed'
+       *   display name: 'CanonicalLabel'
        */
-      allChecksPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificateGrade'
+       *   display name: 'ClassificationCode'
        */
-      certificateGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificateId'
+       *   display name: 'ConceptNodeId'
        */
-      certificateId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +233,33 @@ export interface OpticalModuleCertificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedTimestamp'
+       *   display name: 'HierarchyDepth'
        */
-      issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'OntologyVerificationState'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetentionExpiry'
+       *   display name: 'ParentConceptCode'
        */
-      retentionExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface OpticalModuleCertificate extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OpticalModuleCertificate';
+    rid: 'ri.Isic2670ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'certificateId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OpticalModuleCertificate = {
+export const Isic2670ConceptNode = {
   type: 'object',
-  apiName: 'OpticalModuleCertificate',
+  apiName: 'Isic2670ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'certificateId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OpticalModuleCertificate',
+    rid: 'ri.Isic2670ConceptNode',
   },
-} satisfies OpticalModuleCertificate & { internalDoNotUseMetadata: { rid: string } } as OpticalModuleCertificate;
+} satisfies Isic2670ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic2670ConceptNode;
