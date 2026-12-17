@@ -1,23 +1,41 @@
 {
   "actionTypes": {
-    "advance-production-phase": {
-      "apiName": "advance-production-phase",
-      "description": "Transition a production phase from active to complete and advance the pipeline to the next phase.",
-      "displayName": "Advance Production Phase",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm ISIC-2670 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "ProductionPhase",
+          "objectTypeApiName": "Isic2670SchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "completedTimestamp": {
+        "canonicalParentScheme": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedTimestamp",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -100,48 +118,427 @@
             }
           }
         },
-        "phaseId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PhaseId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "phaseName": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PhaseName",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revisionLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
           "required": true,
           "typeClasses": []
         },
-        "phaseOrder": {
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.confirm-taxonomy-scheme",
+      "status": "ACTIVE"
+    },
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from ISIC-2670.",
+      "displayName": "Record Crosswalk Edge",
+      "operations": [
+        {
+          "objectTypeApiName": "Isic2670CrosswalkEdge",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "crosswalkEdgeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrosswalkEdgeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "mappingRelation": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MappingRelation",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-crosswalk-edge",
+      "status": "ACTIVE"
+    },
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a ISIC-2670 concept node from the official codebook.",
+      "displayName": "Register Concept Node",
+      "operations": [
+        {
+          "objectTypeApiName": "Isic2670ConceptNode",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hierarchyDepth": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PhaseOrder",
+          "displayName": "HierarchyDepth",
           "required": true,
           "typeClasses": []
         },
-        "phaseStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PhaseStatus",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "startedTimestamp": {
+        "parentConceptCode": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StartedTimestamp",
+          "displayName": "ParentConceptCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
           "required": false,
           "typeClasses": []
         },
@@ -164,1003 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.advance-production-phase",
-      "status": "ACTIVE"
-    },
-    "execute-lens-seating-verification": {
-      "apiName": "execute-lens-seating-verification",
-      "description": "Trigger and record a robot lens-barrel press-fit seating-test verification mission for an optical module.",
-      "displayName": "Execute Lens Seating Verification",
-      "operations": [
-        {
-          "objectTypeApiName": "LensSeatingVerification",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "batchId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BatchId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "missionStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MissionStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "pressFitForce": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PressFitForce",
-          "required": true,
-          "typeClasses": []
-        },
-        "robotArmId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RobotArmId",
-          "required": true,
-          "typeClasses": []
-        },
-        "seatingDepthMm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "SeatingDepthMm",
-          "required": true,
-          "typeClasses": []
-        },
-        "seatingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SeatingId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "verificationTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "VerificationTimestamp",
-          "required": false,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.execute-lens-seating-verification",
-      "status": "ACTIVE"
-    },
-    "intake-optical-module-batch": {
-      "apiName": "intake-optical-module-batch",
-      "description": "Register a new optical-module-batch via directory-patch normalization; auto-eligible for phase-3 when clean.",
-      "displayName": "Intake Optical Module Batch",
-      "operations": [
-        {
-          "objectTypeApiName": "OpticalModuleBatch",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "batchId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BatchId",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "intakeTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IntakeTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "phase3AutoEligible": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Phase3AutoEligible",
-          "required": false,
-          "typeClasses": []
-        },
-        "phaseId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PhaseId",
-          "required": false,
-          "typeClasses": []
-        },
-        "plantFacilityCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PlantFacilityCode",
-          "required": false,
-          "typeClasses": []
-        },
-        "productSpecCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProductSpecCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "unitCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "UnitCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.intake-optical-module-batch",
-      "status": "ACTIVE"
-    },
-    "issue-optical-module-certificate": {
-      "apiName": "issue-optical-module-certificate",
-      "description": "Finalize and issue an Optical Module Test Certificate after all verification and screening steps pass.",
-      "displayName": "Issue Optical Module Certificate",
-      "operations": [
-        {
-          "objectTypeApiName": "OpticalModuleCertificate",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "allChecksPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "AllChecksPassed",
-          "required": true,
-          "typeClasses": []
-        },
-        "batchId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BatchId",
-          "required": false,
-          "typeClasses": []
-        },
-        "certificateGrade": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CertificateGrade",
-          "required": true,
-          "typeClasses": []
-        },
-        "certificateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CertificateId",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "issuedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IssuedTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "issuingAuthority": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IssuingAuthority",
-          "required": false,
-          "typeClasses": []
-        },
-        "retentionExpiry": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RetentionExpiry",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.issue-optical-module-certificate",
-      "status": "ACTIVE"
-    },
-    "run-end-of-line-screening": {
-      "apiName": "run-end-of-line-screening",
-      "description": "Execute optical-clarity, dust-ingress, and dead-pixel quality screening on a batch at end of production line.",
-      "displayName": "Run End-of-Line Screening",
-      "operations": [
-        {
-          "objectTypeApiName": "EndOfLineScreening",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "batchId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BatchId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "deadPixelCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DeadPixelCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "dustIngressDetected": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DustIngressDetected",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "opticalClarityGrade": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OpticalClarityGrade",
-          "required": true,
-          "typeClasses": []
-        },
-        "passFailResult": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PassFailResult",
-          "required": false,
-          "typeClasses": []
-        },
-        "screeningId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ScreeningId",
-          "required": true,
-          "typeClasses": []
-        },
-        "screeningTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ScreeningTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.run-end-of-line-screening",
-      "status": "ACTIVE"
-    },
-    "verify-optical-standard-evidence": {
-      "apiName": "verify-optical-standard-evidence",
-      "description": "Record verification of a per-product-class optical-standard evidence checklist item against applicable standards.",
-      "displayName": "Verify Optical Standard Evidence",
-      "operations": [
-        {
-          "objectTypeApiName": "OpticalStandardEvidence",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "batchId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BatchId",
-          "required": false,
-          "typeClasses": []
-        },
-        "checklistItem": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChecklistItem",
-          "required": true,
-          "typeClasses": []
-        },
-        "conformanceScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ConformanceScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "evidenceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EvidenceId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "standardCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StandardCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "verificationTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "VerificationTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "verifiedByOperator": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VerifiedByOperator",
-          "required": false,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.verify-optical-standard-evidence",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "EndOfLineScreening": {
+    "Isic2670ConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,35 +678,79 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentBatch",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "parentBatch",
-          "foreignKeyPropertyApiName": "batchId",
-          "linkTypeRid": "ri.OpticalModuleBatch.batch-screened-at.EndOfLineScreening",
-          "objectTypeApiName": "OpticalModuleBatch",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic2670SchemeEntry.scheme-to-concept-nodes.Isic2670ConceptNode",
+          "objectTypeApiName": "Isic2670SchemeEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crosswalkEdges",
+          "cardinality": "MANY",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.Isic2670ConceptNode.concept-to-crosswalk-edges.Isic2670CrosswalkEdge",
+          "objectTypeApiName": "Isic2670CrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "EndOfLineScreening",
+        "apiName": "Isic2670ConceptNode",
         "datasources": [],
-        "description": "Quality screening record for optical-clarity, dust-ingress, and dead-pixel defect detection performed at end of production line.",
-        "displayName": "End-of-Line Screening",
+        "description": "Deterministic classification node implementing oac.SangyoKeizaiBunrui.",
+        "displayName": "ISIC-2670 Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "screeningId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "batchId": {
+          "canonicalLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.EndOfLineScreening.batchId",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.Isic2670ConceptNode.canonicalLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic2670ConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.Isic2670ConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic2670ConceptNode.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1209,115 +762,103 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.EndOfLineScreening.createdAt",
+            "rid": "ri.Isic2670ConceptNode.createdAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deadPixelCount": {
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Isic2670ConceptNode.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Isic2670ConceptNode.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Isic2670ConceptNode.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hierarchyDepth": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "DeadPixelCount",
-            "rid": "ri.EndOfLineScreening.deadPixelCount",
+            "displayName": "HierarchyDepth",
+            "rid": "ri.Isic2670ConceptNode.hierarchyDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dustIngressDetected": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DustIngressDetected",
-            "rid": "ri.EndOfLineScreening.dustIngressDetected",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.EndOfLineScreening.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.EndOfLineScreening.executionMode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic2670ConceptNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "parentConceptCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.EndOfLineScreening.governanceStatus",
+            "displayName": "ParentConceptCode",
+            "rid": "ri.Isic2670ConceptNode.parentConceptCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "opticalClarityGrade": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OpticalClarityGrade",
-            "rid": "ri.EndOfLineScreening.opticalClarityGrade",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic2670ConceptNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passFailResult": {
+          "schemeEntryId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PassFailResult",
-            "rid": "ri.EndOfLineScreening.passFailResult",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "screeningId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ScreeningId",
-            "rid": "ri.EndOfLineScreening.screeningId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "screeningTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ScreeningTimestamp",
-            "rid": "ri.EndOfLineScreening.screeningTimestamp",
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic2670ConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1329,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.EndOfLineScreening.updatedAt",
+            "rid": "ri.Isic2670ConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1341,7 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.EndOfLineScreening.validationDigest",
+            "rid": "ri.Isic2670ConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1349,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.EndOfLineScreening",
+        "rid": "ri.Isic2670ConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "screeningId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "LensSeatingVerification": {
+    "Isic2670CrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1367,35 +908,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentBatch",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "parentBatch",
-          "foreignKeyPropertyApiName": "batchId",
-          "linkTypeRid": "ri.OpticalModuleBatch.batch-seating-verified.LensSeatingVerification",
-          "objectTypeApiName": "OpticalModuleBatch",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.Isic2670ConceptNode.concept-to-crosswalk-edges.Isic2670CrosswalkEdge",
+          "objectTypeApiName": "Isic2670ConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "LensSeatingVerification",
+        "apiName": "Isic2670CrosswalkEdge",
         "datasources": [],
-        "description": "Robot lens-barrel press-fit seating-test verification mission record for a specific optical module.",
-        "displayName": "Lens Seating Verification",
+        "description": "Deterministic typed crosswalk link connecting ISIC-2670 concepts to external registries.",
+        "displayName": "ISIC-2670 Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "seatingId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
-          "batchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.LensSeatingVerification.batchId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic2670CrosswalkEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic2670CrosswalkEdge.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1407,7 +960,19 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.LensSeatingVerification.createdAt",
+            "rid": "ri.Isic2670CrosswalkEdge.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crosswalkEdgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.Isic2670CrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1419,7 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.LensSeatingVerification.egressPermitted",
+            "rid": "ri.Isic2670CrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1431,7 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.LensSeatingVerification.executionMode",
+            "rid": "ri.Isic2670CrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1443,67 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.LensSeatingVerification.governanceStatus",
+            "rid": "ri.Isic2670CrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "missionStatus": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MissionStatus",
-            "rid": "ri.LensSeatingVerification.missionStatus",
+            "displayName": "MappingRelation",
+            "rid": "ri.Isic2670CrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pressFitForce": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PressFitForce",
-            "rid": "ri.LensSeatingVerification.pressFitForce",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "robotArmId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RobotArmId",
-            "rid": "ri.LensSeatingVerification.robotArmId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic2670CrosswalkEdge.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "seatingDepthMm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "SeatingDepthMm",
-            "rid": "ri.LensSeatingVerification.seatingDepthMm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "seatingId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeatingId",
-            "rid": "ri.LensSeatingVerification.seatingId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic2670CrosswalkEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetConceptCode",
+            "rid": "ri.Isic2670CrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.Isic2670CrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1515,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.LensSeatingVerification.updatedAt",
+            "rid": "ri.Isic2670CrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1527,19 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.LensSeatingVerification.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verificationTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerificationTimestamp",
-            "rid": "ri.LensSeatingVerification.verificationTimestamp",
+            "rid": "ri.Isic2670CrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1547,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.LensSeatingVerification",
+        "rid": "ri.Isic2670CrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "seatingId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "OpticalModuleBatch": {
+    "Isic2670Receipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1565,67 +1118,35 @@
       },
       "linkTypes": [
         {
-          "apiName": "evidenceRecords",
-          "cardinality": "MANY",
-          "displayName": "evidenceRecords",
-          "linkTypeRid": "ri.OpticalModuleBatch.batch-contains-evidence.OpticalStandardEvidence",
-          "objectTypeApiName": "OpticalStandardEvidence",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "screeningRecords",
-          "cardinality": "MANY",
-          "displayName": "screeningRecords",
-          "linkTypeRid": "ri.OpticalModuleBatch.batch-screened-at.EndOfLineScreening",
-          "objectTypeApiName": "EndOfLineScreening",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "seatingVerifications",
-          "cardinality": "MANY",
-          "displayName": "seatingVerifications",
-          "linkTypeRid": "ri.OpticalModuleBatch.batch-seating-verified.LensSeatingVerification",
-          "objectTypeApiName": "LensSeatingVerification",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "certificate",
-          "cardinality": "MANY",
-          "displayName": "certificate",
-          "linkTypeRid": "ri.OpticalModuleBatch.batch-certified-by.OpticalModuleCertificate",
-          "objectTypeApiName": "OpticalModuleCertificate",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "governingPhase",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "governingPhase",
-          "foreignKeyPropertyApiName": "phaseId",
-          "linkTypeRid": "ri.ProductionPhase.phase-governs-batch.OpticalModuleBatch",
-          "objectTypeApiName": "ProductionPhase",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic2670SchemeEntry.scheme-to-receipts.Isic2670Receipt",
+          "objectTypeApiName": "Isic2670SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "OpticalModuleBatch",
+        "apiName": "Isic2670Receipt",
         "datasources": [],
-        "description": "A manufactured lot of camera or optical modules of one specification, either a smartphone camera-module batch or an automotive ADAS optical/sensor-module batch.",
-        "displayName": "Optical Module Batch",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for ISIC-2670.",
+        "displayName": "ISIC-2670 Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "batchId",
+        "primaryKey": "receiptId",
         "properties": {
-          "batchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatchId",
-            "rid": "ri.OpticalModuleBatch.batchId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic2670Receipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1637,7 +1158,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.OpticalModuleBatch.createdAt",
+            "rid": "ri.Isic2670Receipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1649,7 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.OpticalModuleBatch.egressPermitted",
+            "rid": "ri.Isic2670Receipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1661,7 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.OpticalModuleBatch.executionMode",
+            "rid": "ri.Isic2670Receipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -1673,79 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.OpticalModuleBatch.governanceStatus",
+            "rid": "ri.Isic2670Receipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "intakeTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "IntakeTimestamp",
-            "rid": "ri.OpticalModuleBatch.intakeTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "phase3AutoEligible": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Phase3AutoEligible",
-            "rid": "ri.OpticalModuleBatch.phase3AutoEligible",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "phaseId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseId",
-            "rid": "ri.OpticalModuleBatch.phaseId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic2670Receipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plantFacilityCode": {
+          "receiptId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlantFacilityCode",
-            "rid": "ri.OpticalModuleBatch.plantFacilityCode",
+            "displayName": "ReceiptId",
+            "rid": "ri.Isic2670Receipt.receiptId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "productSpecCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProductSpecCode",
-            "rid": "ri.OpticalModuleBatch.productSpecCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic2670Receipt.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unitCount": {
+          "rootCid": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "UnitCount",
-            "rid": "ri.OpticalModuleBatch.unitCount",
+            "displayName": "RootCid",
+            "rid": "ri.Isic2670Receipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic2670Receipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.Isic2670Receipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -1757,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.OpticalModuleBatch.updatedAt",
+            "rid": "ri.Isic2670Receipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1769,7 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.OpticalModuleBatch.validationDigest",
+            "rid": "ri.Isic2670Receipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.Isic2670Receipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1777,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.OpticalModuleBatch",
+        "rid": "ri.Isic2670Receipt",
         "status": "ACTIVE",
-        "titleProperty": "batchId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "OpticalModuleCertificate": {
+    "Isic2670SchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1795,430 +1328,84 @@
       },
       "linkTypes": [
         {
-          "apiName": "certifiedBatch",
-          "cardinality": "ONE",
-          "displayName": "certifiedBatch",
-          "foreignKeyPropertyApiName": "batchId",
-          "linkTypeRid": "ri.OpticalModuleBatch.batch-certified-by.OpticalModuleCertificate",
-          "objectTypeApiName": "OpticalModuleBatch",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "OpticalModuleCertificate",
-        "datasources": [],
-        "description": "Finalized Optical Module Test Certificate issued after all verification and screening steps are complete for a batch.",
-        "displayName": "Optical Module Test Certificate",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "certificateId",
-        "properties": {
-          "allChecksPassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "AllChecksPassed",
-            "rid": "ri.OpticalModuleCertificate.allChecksPassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "batchId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BatchId",
-            "rid": "ri.OpticalModuleCertificate.batchId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "certificateGrade": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CertificateGrade",
-            "rid": "ri.OpticalModuleCertificate.certificateGrade",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "certificateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CertificateId",
-            "rid": "ri.OpticalModuleCertificate.certificateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.OpticalModuleCertificate.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.OpticalModuleCertificate.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.OpticalModuleCertificate.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.OpticalModuleCertificate.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "issuedTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "IssuedTimestamp",
-            "rid": "ri.OpticalModuleCertificate.issuedTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "issuingAuthority": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IssuingAuthority",
-            "rid": "ri.OpticalModuleCertificate.issuingAuthority",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "retentionExpiry": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RetentionExpiry",
-            "rid": "ri.OpticalModuleCertificate.retentionExpiry",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.OpticalModuleCertificate.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.OpticalModuleCertificate.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.OpticalModuleCertificate",
-        "status": "ACTIVE",
-        "titleProperty": "certificateId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "OpticalStandardEvidence": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "parentBatch",
-          "cardinality": "ONE",
-          "displayName": "parentBatch",
-          "foreignKeyPropertyApiName": "batchId",
-          "linkTypeRid": "ri.OpticalModuleBatch.batch-contains-evidence.OpticalStandardEvidence",
-          "objectTypeApiName": "OpticalModuleBatch",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "OpticalStandardEvidence",
-        "datasources": [],
-        "description": "Per-product-class optical-standard evidence checklist item used to verify conformance of a batch against applicable optical standards.",
-        "displayName": "Optical Standard Evidence",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "evidenceId",
-        "properties": {
-          "batchId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BatchId",
-            "rid": "ri.OpticalStandardEvidence.batchId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "checklistItem": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ChecklistItem",
-            "rid": "ri.OpticalStandardEvidence.checklistItem",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "conformanceScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ConformanceScore",
-            "rid": "ri.OpticalStandardEvidence.conformanceScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.OpticalStandardEvidence.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.OpticalStandardEvidence.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evidenceId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EvidenceId",
-            "rid": "ri.OpticalStandardEvidence.evidenceId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.OpticalStandardEvidence.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.OpticalStandardEvidence.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "standardCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StandardCode",
-            "rid": "ri.OpticalStandardEvidence.standardCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.OpticalStandardEvidence.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.OpticalStandardEvidence.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verificationTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerificationTimestamp",
-            "rid": "ri.OpticalStandardEvidence.verificationTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verifiedByOperator": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VerifiedByOperator",
-            "rid": "ri.OpticalStandardEvidence.verifiedByOperator",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.OpticalStandardEvidence",
-        "status": "ACTIVE",
-        "titleProperty": "evidenceId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "ProductionPhase": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "governedBatches",
+          "apiName": "conceptNodes",
           "cardinality": "MANY",
-          "displayName": "governedBatches",
-          "linkTypeRid": "ri.ProductionPhase.phase-governs-batch.OpticalModuleBatch",
-          "objectTypeApiName": "OpticalModuleBatch",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.Isic2670SchemeEntry.scheme-to-concept-nodes.Isic2670ConceptNode",
+          "objectTypeApiName": "Isic2670ConceptNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "persistenceReceipts",
+          "cardinality": "MANY",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.Isic2670SchemeEntry.scheme-to-receipts.Isic2670Receipt",
+          "objectTypeApiName": "Isic2670Receipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic2670-to-repository-anchor.Isic2670SchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic2670-to-canonical-parent.Isic2670SchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ProductionPhase",
+        "apiName": "Isic2670SchemeEntry",
         "datasources": [],
-        "description": "A named phase in the optical-module manufacturing pipeline (e.g., intake, evidence-check, screening, seating, certification).",
-        "displayName": "Production Phase",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-2670).",
+        "displayName": "ISIC-2670 Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "phaseId",
+        "primaryKey": "schemeEntryId",
         "properties": {
-          "completedTimestamp": {
+          "canonicalParentScheme": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompletedTimestamp",
-            "rid": "ri.ProductionPhase.completedTimestamp",
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.Isic2670SchemeEntry.canonicalParentScheme",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic2670SchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.Isic2670SchemeEntry.codebookDigest",
             "status": {
               "type": "active"
             },
@@ -2230,7 +1417,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ProductionPhase.createdAt",
+            "rid": "ri.Isic2670SchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -2242,7 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ProductionPhase.egressPermitted",
+            "rid": "ri.Isic2670SchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2254,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ProductionPhase.executionMode",
+            "rid": "ri.Isic2670SchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -2266,67 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ProductionPhase.governanceStatus",
+            "rid": "ri.Isic2670SchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseId",
-            "rid": "ri.ProductionPhase.phaseId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic2670SchemeEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseName",
-            "rid": "ri.ProductionPhase.phaseName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic2670SchemeEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phaseOrder": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PhaseOrder",
-            "rid": "ri.ProductionPhase.phaseOrder",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "phaseStatus": {
+          "revisionLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhaseStatus",
-            "rid": "ri.ProductionPhase.phaseStatus",
+            "displayName": "RevisionLabel",
+            "rid": "ri.Isic2670SchemeEntry.revisionLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedTimestamp": {
+          "schemeCode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartedTimestamp",
-            "rid": "ri.ProductionPhase.startedTimestamp",
+            "displayName": "SchemeCode",
+            "rid": "ri.Isic2670SchemeEntry.schemeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic2670SchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -2338,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ProductionPhase.updatedAt",
+            "rid": "ri.Isic2670SchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2350,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ProductionPhase.validationDigest",
+            "rid": "ri.Isic2670SchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2358,59 +1545,181 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ProductionPhase",
+        "rid": "ri.Isic2670SchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "phaseId"
+        "titleProperty": "schemeEntryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isic2670GovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "isic2670GovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic2670-to-repository-anchor.Isic2670SchemeEntry",
+          "objectTypeApiName": "Isic2670SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.BunruiTaikeiScheme": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isic2670SchemeItems",
+          "cardinality": "MANY",
+          "displayName": "isic2670SchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic2670-to-canonical-parent.Isic2670SchemeEntry",
+          "objectTypeApiName": "Isic2670SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.BunruiTaikeiScheme",
+        "datasources": [],
+        "displayName": "Bunrui Taikei Scheme",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "schemeId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.BunruiTaikeiScheme",
+        "status": "ACTIVE",
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiIsic2670",
-    "description": "Ontology for ISIC Rev.5 2670 optical-instrument manufacturing covering batch intake, optical-standard evidence verification, end-of-line defect screening, robot lens-barrel seating verification, and O",
-    "displayName": "Optical Module Manufacturing Ontology",
+    "description": "ISIC-2670: cloud-itonami-isic-2670",
+    "displayName": "ISIC-2670 Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-267-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Governance status label of the artifact.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 of the last VALIDATE_ONLY result.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

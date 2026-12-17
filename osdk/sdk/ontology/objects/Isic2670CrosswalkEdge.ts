@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OpticalModuleBatch } from './OpticalModuleBatch.js';
+import type { Isic2670ConceptNode } from './Isic2670ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LensSeatingVerification {
+export namespace Isic2670CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'missionStatus'
-    | 'pressFitForce'
-    | 'robotArmId'
-    | 'seatingDepthMm'
-    | 'seatingId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationTimestamp';
+    | 'validationDigest';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<OpticalModuleBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2670ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,33 +82,33 @@ export namespace LensSeatingVerification {
     /**
      *   property status: active
      *
-     *   display name: 'MissionStatus'
+     *   display name: 'MappingRelation'
      */
-    readonly missionStatus: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PressFitForce'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pressFitForce: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotArmId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotArmId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeatingDepthMm'
+     *   display name: 'TargetConceptCode'
      */
-    readonly seatingDepthMm: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeatingId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly seatingId: $PropType['string'];
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,44 +121,38 @@ export namespace LensSeatingVerification {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationTimestamp'
-     */
-    readonly verificationTimestamp: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LensSeatingVerification, LensSeatingVerification.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2670CrosswalkEdge, Isic2670CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LensSeatingVerification.Props = keyof LensSeatingVerification.Props,
-  > = $Osdk.Instance<LensSeatingVerification, OPTIONS, K>;
+    K extends keyof Isic2670CrosswalkEdge.Props = keyof Isic2670CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2670CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LensSeatingVerification.Props = keyof LensSeatingVerification.Props,
+    K extends keyof Isic2670CrosswalkEdge.Props = keyof Isic2670CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LensSeatingVerification extends $ObjectTypeDefinition {
+export interface Isic2670CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LensSeatingVerification';
-  primaryKeyApiName: 'seatingId';
+  apiName: 'Isic2670CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LensSeatingVerification.ObjectSet;
-    props: LensSeatingVerification.Props;
-    linksType: LensSeatingVerification.Links;
-    strictProps: LensSeatingVerification.StrictProps;
-    requiredProps: 'seatingId';
-    apiName: 'LensSeatingVerification';
-    description: 'Robot lens-barrel press-fit seating-test verification mission record for a specific optical module.';
-    displayName: 'Lens Seating Verification';
+    objectSet: Isic2670CrosswalkEdge.ObjectSet;
+    props: Isic2670CrosswalkEdge.Props;
+    linksType: Isic2670CrosswalkEdge.Links;
+    strictProps: Isic2670CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2670CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2670 concepts to external registries.';
+    displayName: 'ISIC-2670 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,42 @@ export interface LensSeatingVerification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<OpticalModuleBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic2670ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'seatingId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +217,33 @@ export interface LensSeatingVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MissionStatus'
+       *   display name: 'MappingRelation'
        */
-      missionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PressFitForce'
+       *   display name: 'OntologyVerificationState'
        */
-      pressFitForce: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotArmId'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotArmId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeatingDepthMm'
+       *   display name: 'TargetConceptCode'
        */
-      seatingDepthMm: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeatingId'
+       *   display name: 'TargetSchemeCode'
        */
-      seatingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,28 +256,22 @@ export interface LensSeatingVerification extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationTimestamp'
-       */
-      verificationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LensSeatingVerification';
+    rid: 'ri.Isic2670CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'seatingId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LensSeatingVerification = {
+export const Isic2670CrosswalkEdge = {
   type: 'object',
-  apiName: 'LensSeatingVerification',
+  apiName: 'Isic2670CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'seatingId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LensSeatingVerification',
+    rid: 'ri.Isic2670CrosswalkEdge',
   },
-} satisfies LensSeatingVerification & { internalDoNotUseMetadata: { rid: string } } as LensSeatingVerification;
+} satisfies Isic2670CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2670CrosswalkEdge;
